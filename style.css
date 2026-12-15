@@ -13,7 +13,7 @@
     --faint: #262626;
     --line: rgba(255, 255, 255, 0.12);
     --line-soft: rgba(255, 255, 255, 0.06);
-    --accent: #c6f24e;
+    --accent: #818cf8; /* <-- новый цвет индиго */
     --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
     --shell: 1160px;
 }
