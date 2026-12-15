@@ -1,123 +1,100 @@
-// Neural Network Background - 30 connected neurons with movement
-document.addEventListener('DOMContentLoaded', function() {
-    const background = document.querySelector('.neural-background');
-    const neuronCount = 30;
-    const maxConnectionDist = 140;
-    const neurons = [];
-    
-    // Create neurons with positions and properties
-    function createNeurons() {
-        background.innerHTML = '';
-        neurons.length = 0;
-        
-        for (let i = 0; i < neuronCount; i++) {
-            const neuron = {
-                id: i,
-                element: document.createElement('div'),
-                x: Math.random() * (window.innerWidth - 6),
-                y: Math.random() * (window.innerHeight - 6),
-                targetX: Math.random() * (window.innerWidth - 6),
-                targetY: Math.random() * (window.innerHeight - 6),
-                speed: 0.1 + Math.random() * 0.1
-            };
-            
-            neuron.element.className = 'neuron';
-            neuron.element.style.left = neuron.x + 'px';
-            neuron.element.style.top = neuron.y + 'px';
-            
-            const size = 4 + Math.random() * 4;
-            neuron.element.style.width = size + 'px';
-            neuron.element.style.height = size + 'px';
-            
-            const hue = 220 + Math.random() * 30;
-            neuron.element.style.background = `hsl(${hue}, 80%, 60%)`;
-            neuron.element.style.boxShadow = `0 0 8px hsl(${hue}, 80%, 60%), 0 0 16px hsl(${hue}, 80%, 60%)`;
-            neuron.element.style.opacity = 0.5 + Math.random() * 0.5;
-            
-            // Pulse animation
-            neuron.pulsePhase = Math.random() * Math.PI * 2;
-            neuron.element.style.animation = `pulse 3s ease-in-out infinite`;
-            
-            background.appendChild(neuron.element);
-            neurons.push(neuron);
-        }
-        
-        // Draw connections between nearby neurons
-        drawConnections();
-        
-        // Start continuous movement
-        requestAnimationFrame(updateLoop);
+(function () {
+    'use strict';
+
+    // Year in footer
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Theme toggle (persisted in localStorage)
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeToggle');
+    try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    } catch (e) { /* localStorage unavailable */ }
+
+    function toggleTheme() {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('portfolio-theme', next); } catch (e) { /* ignore */ }
     }
-    
-    // Draw connections between neurons within range
-    function drawConnections() {
-        // Remove existing connections
-        background.querySelectorAll('.neuron-link').forEach(l => l.remove());
-        
-        for (let i = 0; i < neurons.length; i++) {
-            for (let j = i + 1; j < neurons.length; j++) {
-                const dx = neurons[i].x - neurons[j].x;
-                const dy = neurons[i].y - neurons[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                
-                if (dist < maxConnectionDist) {
-                    const link = document.createElement('div');
-                    link.className = 'neuron-link';
-                    
-                    link.style.width = dist + 'px';
-                    link.style.left = (neurons[i].x + neurons[j].x) / 2 + 'px';
-                    link.style.top = (neurons[i].y + neurons[j].y) / 2 + 'px';
-                    const angle = Math.atan2(neurons[j].y - neurons[i].y, neurons[j].x - neurons[i].x) * (180 / Math.PI);
-                    link.style.transform = `rotate(${angle}deg)`;
-                    
-                    background.appendChild(link);
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+    // Mobile navigation
+    var navToggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('nav');
+    if (navToggle && nav) {
+        navToggle.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        nav.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') {
+                nav.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    // Reveal on scroll
+    var revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && revealEls.length) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
                 }
-            }
-        }
-    }
-    
-    // Smooth movement loop
-    function updateLoop() {
-        // Move each neuron slightly toward its target
-        neurons.forEach(neuron => {
-            neuron.x += (neuron.targetX - neuron.x) * neuron.speed;
-            neuron.y += (neuron.targetY - neuron.y) * neuron.speed;
-            
-            // Update element position
-            neuron.element.style.left = neuron.x + 'px';
-            neuron.element.style.top = neuron.y + 'px';
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el, i) {
+            el.style.transitionDelay = Math.min(i % 4, 3) * 60 + 'ms';
+            io.observe(el);
         });
-        
-        // Request next frame
-        requestAnimationFrame(updateLoop);
+    } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
     }
-    
-    // Mouse interaction - make neurons follow cursor
-    document.addEventListener('mousemove', function(e) {
-        const mouseX = e.clientX;
-        const mouseY = e.clientY;
-        
-        neurons.forEach(neuron => {
-            const dx = mouseX - neuron.x;
-            const dy = mouseY - neuron.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            
-            if (dist < 200 && dist > 0) {
-                // Pull neuron toward mouse
-                const force = (1 - dist / 200) * 0.5;
-                neuron.targetX += (dx / dist) * force * 10;
-                neuron.targetY += (dy / dist) * force * 10;
+
+    // Active nav link based on scroll position
+    var sections = ['about', 'skills', 'projects', 'contact']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+    if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        var setActive = function (id) {
+            navLinks.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+        };
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) setActive(entry.target.id);
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sections.forEach(function (s) { spy.observe(s); });
+    }
+
+    // Copy email button
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy') || '';
+            var done = function () {
+                var old = btn.textContent;
+                btn.textContent = 'Скопировано ✓';
+                setTimeout(function () { btn.textContent = old; }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function () {});
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+                document.body.removeChild(ta);
             }
         });
     });
-    
-    // Initialize
-    createNeurons();
-    
-    // Recreate on resize
-    let resizeTimeout;
-    window.addEventListener('resize', function() {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(createNeurons, 100);
-    });
-});
+})();
