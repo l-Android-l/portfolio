@@ -5,17 +5,17 @@
    ============================================================ */
 
 :root {
-    --bg: #050505;
-    --bg-soft: #0a0a0a;
-    --ink: #ededed;
-    --ink-soft: #b6b6b6;
-    --dim: #777777;
-    --faint: #262626;
-    --line: rgba(255, 255, 255, 0.12);
-    --line-soft: rgba(255, 255, 255, 0.06);
-    --accent: #818cf8; /* <-- новый цвет индиго */
-    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
-    --shell: 1160px;
+ --bg: #050505;
+ --bg-soft: #0a0a0a;
+ --ink: #ededed;
+ --ink-soft: #b6b6b6;
+ --dim: #777777;
+ --faint: #262626;
+ --line: rgba(255, 255, 255, 0.12);
+ --line-soft: rgba(255, 255, 255, 0.06);
+ --accent: #c6f24e;
+ --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+ --shell: 1160px;
 }
 
 ::-webkit-scrollbar {
