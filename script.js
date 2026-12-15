@@ -100,4 +100,14 @@
             }
         });
     });
+
+    // Back to top
+    var toTop = document.getElementById('toTop');
+    if (toTop) {
+        toTop.addEventListener('click', function (event) {
+            event.preventDefault();
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        });
+    }
 })();

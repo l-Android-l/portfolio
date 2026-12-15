@@ -271,6 +271,11 @@ html[data-theme="light"] .icon-moon { display: none; }
 .link-primary { font-weight: 600; font-size: 0.93rem; }
 .link-primary:hover { text-decoration: none; text-underline-offset: 4px; text-decoration: underline; }
 .projects-more { margin-top: 22px; color: var(--text-muted); font-size: 0.93rem; }
+.to-top {
+    padding: 0; border: 0; background: none; color: var(--accent);
+    font: inherit; cursor: pointer;
+}
+.to-top:hover { text-decoration: underline; }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
