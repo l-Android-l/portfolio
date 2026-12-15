@@ -1,6 +1,9 @@
 (function () {
     'use strict';
 
+    // Animations are enabled only when JS is running
+    document.documentElement.classList.add('js');
+
     // Year in footer
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
