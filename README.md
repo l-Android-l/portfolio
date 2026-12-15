@@ -11,6 +11,10 @@
 | `style.css` | Стили |
 | `script.js` | Анимации, нейросетевой фон, отправка формы |
 
+## Демо
+
+GitHub Pages: https://l-android-l.github.io/portfolio/
+
 ## Запуск
 
 Просто открыть `index.html` в браузере или опубликовать через GitHub Pages:
