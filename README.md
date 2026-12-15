@@ -1,37 +1,29 @@
-# Портфолио Андрея Яковлева
+# Портфолио
 
-Статический сайт-портфолио Junior C#/.NET и Python разработчика.
-Чистые HTML, CSS и JavaScript — без сборки, фреймворков и зависимостей.
+Статический сайт-портфолио: HTML, CSS и немного JavaScript. Без сборки,
+фреймворков и генераторов.
 
-**Живая версия:** https://l-android-l.github.io/portfolio/
-
-## Что внутри
-
-- **Обо мне** — образование (ЧЭнК им. С.М. Кирова, 09.02.07, выпуск 2026), дипломный проект, практика
-- **Навыки** — C#, WPF, Entity Framework, MS SQL Server, PostgreSQL, Python, PowerShell, Git
-- **Проекты** — ссылки на репозитории:
-  - [hotel-information-system](https://github.com/l-Android-l/hotel-information-system) — диплом, ИС «Гостиница» (C#, WPF, EF, MS SQL Server)
-  - [susu-practice-dobot](https://github.com/l-Android-l/susu-practice-dobot) — практика в ЮУрГУ, управление манипуляторами Dobot Magician на Python
-  - [router-ax1500](https://github.com/l-Android-l/router-ax1500) — автоматизация домашней сети (Python, PowerShell)
-  - [vivaldi-mod](https://github.com/l-Android-l/vivaldi-mod) — модификация интерфейса Vivaldi (JavaScript, PowerShell)
-  - [worldbox-fps-fix](https://github.com/l-Android-l/worldbox-fps-fix) — исследование производительности WorldBox
-- **Контакты** — почта, GitHub, город
+**Демо:** https://l-android-l.github.io/portfolio/
 
 ## Файлы
 
-| Файл | Назначение |
+| Файл | Что это |
 |---|---|
-| `index.html` | Разметка страницы и контент |
-| `style.css` | Тёмная и светлая темы, адаптивная вёрстка |
-| `script.js` | Переключатель темы, мобильное меню, анимации появления, копирование email |
+| `index.html` | Одна страница: обо мне, навыки, проекты, контакты |
+| `style.css` | Тёмная и светлая темы, адаптив, карточки проектов |
+| `script.js` | Переключение темы, меню, анимации появления, копирование почты |
+| `assets/hotel-service.png` | Скриншот раздела «Обслуживание» из дипломного проекта |
 
-## Локальный просмотр
+## Как открыть
 
-Просто открыть `index.html` в браузере. Публикация — автоматически через
-GitHub Pages из ветки `main` (папка `/`).
+Просто открыть `index.html` в браузере. Или включить GitHub Pages:
+**Settings → Pages → Deploy from a branch → `main` / `/(root)`**.
 
-## Контакты
+## Что на странице
 
-- Email: android.yakovlev@yandex.ru
-- GitHub: https://github.com/l-Android-l
-- Челябинск, Россия
+- C#/.NET и Python как основной стек, без выдуманных технологий;
+- дипломная ИС «Гостиница» со скриншотом интерфейса;
+- курсовая «Магазин электротехники»;
+- практика с Dobot Magician и исходный код скриптов;
+- мод Vivaldi, сетевые скрипты и разбор производительности WorldBox;
+- ссылки на репозитории и почта для связи.
