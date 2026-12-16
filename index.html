@@ -11,29 +11,44 @@
     <meta name="theme-color" content="#050505">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='20' font-weight='700' fill='%23ededed' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        (function () {
+            var theme = 'dark';
+            var lang = 'ru';
+            try {
+                theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+                lang = localStorage.getItem('lang') === 'en' ? 'en' : 'ru';
+            } catch (err) { /* ignore */ }
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
 </head>
 <body>
     <canvas id="neural" aria-hidden="true"></canvas>
     <div class="grid-bg" aria-hidden="true"></div>
 
-    <a class="skip" href="#main">К содержимому</a>
+    <a class="skip" href="#main" data-i18n="skip">К содержимому</a>
 
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="logo" href="#top" aria-label="Андрей Яковлев — на главную">
+            <a class="logo" href="#top" aria-label="Андрей Яковлев — на главную" data-i18n-aria="logo.aria">
                 <span class="logo-star">✦</span> A.YAKOVLEV<span class="logo-cursor">_</span>
             </a>
 
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню" data-i18n-aria="nav.menu">
                 <span></span><span></span>
             </button>
 
-            <nav class="nav" id="nav" aria-label="Разделы">
-                <a href="#about">/ обо мне</a>
-                <a href="#projects">/ проекты</a>
-                <a href="#skills">/ навыки</a>
-                <a href="#contact">/ контакты</a>
+            <nav class="nav" id="nav" aria-label="Разделы" data-i18n-aria="nav.label">
+                <a href="#about" data-i18n="nav.about">/ обо мне</a>
+                <a href="#education" data-i18n="nav.education">/ образование</a>
+                <a href="#projects" data-i18n="nav.projects">/ проекты</a>
+                <a href="#skills" data-i18n="nav.skills">/ навыки</a>
+                <a href="#contact" data-i18n="nav.contact">/ контакты</a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Включить светлую тему" aria-pressed="false">[ light ]</button>
+                <button class="theme-toggle lang-toggle" id="langToggle" type="button" aria-label="Switch to English">[ en ]</button>
                 <a class="nav-gh" href="https://github.com/l-Android-l" target="_blank" rel="noopener">[ github ↗ ]</a>
             </nav>
         </div>
@@ -43,33 +58,33 @@
         <section class="hero shell" id="top">
             <div class="hero-meta">
                 <span>portfolio / 2026</span>
-                <span>Челябинск, ru</span>
+                <span data-i18n="hero.place">Челябинск, ru</span>
             </div>
 
-            <h1>Андрей<br>Яковлев<span class="h1-dot">.</span></h1>
+            <h1><span data-i18n="hero.first">Андрей</span><br><span data-i18n="hero.last">Яковлев</span><span class="h1-dot">.</span></h1>
 
             <div class="hero-bottom">
                 <div class="hero-copy">
-                    <p class="hero-role">junior c#/.net и python разработчик</p>
-                    <p class="hero-text">
+                    <p class="hero-role" data-i18n="hero.role">junior c#/.net и python разработчик</p>
+                    <p class="hero-text" data-i18n="hero.text">
                         Выпускник ЧЭнК им. С.М. Кирова. Делаю настольные приложения
                         на C#, автоматизирую задачи на Python и PowerShell, разбираюсь
                         в базах данных и сетях. Ищу первую работу — готов учиться,
                         читать чужой код и доводить задачи до конца.
                     </p>
                     <div class="hero-actions">
-                        <a class="btn btn-solid" href="#projects">[ смотреть проекты ]</a>
-                        <a class="btn" href="mailto:android.yakovlev@yandex.ru">[ написать ]</a>
-                        <span class="status"><span class="status-dot"></span> открыт к предложениям</span>
+                        <a class="btn btn-solid" href="#projects" data-i18n="hero.btnProjects">[ смотреть проекты ]</a>
+                        <a class="btn" href="mailto:android.yakovlev@yandex.ru" data-i18n="hero.btnWrite">[ написать ]</a>
+                        <span class="status"><span class="status-dot"></span> <span data-i18n="hero.status">открыт к предложениям</span></span>
                     </div>
                 </div>
 
-                <aside class="terminal" aria-label="Кратко обо мне">
+                <aside class="terminal" aria-label="Кратко обо мне" data-i18n-aria="hero.terminalLabel">
                     <div class="terminal-bar">
                         <span>status.log</span>
                         <span class="terminal-dots">● ● ●</span>
                     </div>
-                    <pre class="terminal-body"><span class="t-dim">$</span> whoami
+                    <pre class="terminal-body" data-i18n="hero.terminal"><span class="t-dim">$</span> whoami
 андрей яковлев
 <span class="t-dim">$</span> stack
 c# · wpf · ef · sql server
@@ -80,94 +95,128 @@ python · powershell · git
                 </aside>
             </div>
 
-            <p class="hero-note">ЧЭнК им. С.М. Кирова · 09.02.07 · выпуск 2026 · удалёнка / гибрид</p>
+            <p class="hero-note" data-i18n="hero.note">ЧЭнК им. С.М. Кирова · 09.02.07 · диплом 2026 · удалёнка / гибрид</p>
         </section>
 
         <div class="ticker" aria-hidden="true">
             <div class="ticker-track">
-                <span>C#</span><span>✦</span><span>WPF</span><span>✦</span><span>Entity Framework</span><span>✦</span><span>MS SQL Server</span><span>✦</span><span>Python</span><span>✦</span><span>PowerShell</span><span>✦</span><span>Git</span><span>✦</span><span>Linux</span><span>✦</span>
-                <span>C#</span><span>✦</span><span>WPF</span><span>✦</span><span>Entity Framework</span><span>✦</span><span>MS SQL Server</span><span>✦</span><span>Python</span><span>✦</span><span>PowerShell</span><span>✦</span><span>Git</span><span>✦</span><span>Linux</span><span>✦</span>
+                <span>C#</span><span>✦</span><span>WPF</span><span>✦</span><span>Entity Framework</span><span>✦</span><span>MS SQL Server</span><span>✦</span><span>Python</span><span>✦</span><span>PowerShell</span><span>✦</span><span>Git</span><span>✦</span><span>Linux</span><span>✦</span><span>Cisco Packet Tracer</span><span>✦</span><span data-i18n="ticker.qa">тестирование</span><span>✦</span>
+                <span>C#</span><span>✦</span><span>WPF</span><span>✦</span><span>Entity Framework</span><span>✦</span><span>MS SQL Server</span><span>✦</span><span>Python</span><span>✦</span><span>PowerShell</span><span>✦</span><span>Git</span><span>✦</span><span>Linux</span><span>✦</span><span>Cisco Packet Tracer</span><span>✦</span><span data-i18n="ticker.qa">тестирование</span><span>✦</span>
             </div>
         </div>
 
         <section class="section shell" id="about">
             <div class="section-head reveal">
                 <span class="section-num">/01</span>
-                <h2>Обо мне</h2>
+                <h2 data-i18n="about.head">Обо мне</h2>
                 <span class="section-line" aria-hidden="true"></span>
             </div>
 
             <div class="about-grid">
                 <div class="about-copy reveal">
-                    <p class="lead">
-                        Меня зовут Андрей. Я закончил Челябинский энергетический колледж
-                        им. С.М. Кирова по специальности «Информационные системы и
-                        программирование».
+                    <p class="lead" data-i18n="about.lead">
+                        Меня зовут Андрей. В июне 2026 года защитил диплом в Челябинском
+                        энергетическом колледже им. С.М. Кирова по специальности
+                        «Информационные системы и программирование».
                     </p>
-                    <p>
+                    <p data-i18n="about.p1">
                         Дипломный проект — внутренняя система гостиницы: сотрудники,
                         номерной фонд, склад и обслуживание. C#, WPF, Entity Framework,
                         MS SQL Server. Интерфейс с двумя темами, Material Design,
                         документация и скриншоты в репозитории.
                     </p>
-                    <p>
+                    <p data-i18n="about.p2">
                         На практике в ЮУрГУ писал на Python программу для двух манипуляторов
                         Dobot Magician: сброс COM-портов, синхронное движение, замер силы
                         и смещения, лог с метками времени. Дома автоматизирую сеть и браузер
                         скриптами на Python и PowerShell.
                     </p>
-                    <p class="about-last">
+                    <p class="about-last" data-i18n="about.last">
                         Мне нравится доводить вещь до рабочего состояния: чтобы база
-                        разворачивалась, приложение запускалось, а в README были честные
-                        шаги установки.
+                        разворачивалась, приложение запускалось, а в README лежала
+                        короткая инструкция, по которой всё это работает.
                     </p>
                 </div>
 
                 <dl class="about-facts reveal">
-                    <div><dt>сейчас</dt><dd>заканчиваю диплом и ищу junior-позицию</dd></div>
-                    <div><dt>основное</dt><dd>C#, WPF, Entity Framework, MS SQL Server</dd></div>
-                    <div><dt>ещё</dt><dd>Python, PowerShell, HTML/CSS, сети</dd></div>
-                    <div><dt>учёба</dt><dd>ЧЭнК им. С.М. Кирова, 09.02.07, 2022–2026</dd></div>
-                    <div><dt>практика</dt><dd>ЮУрГУ: управление Dobot Magician через COM-порт</dd></div>
-                    <div><dt>репозитории</dt><dd>10 публичных: код, отчёты, документация</dd></div>
+                    <div><dt data-i18n="about.f1t">сейчас</dt><dd data-i18n="about.f1d">диплом защищён, ищу первую junior-позицию</dd></div>
+                    <div><dt data-i18n="about.f2t">основное</dt><dd data-i18n="about.f2d">C#, WPF, Entity Framework, MS SQL Server</dd></div>
+                    <div><dt data-i18n="about.f3t">ещё</dt><dd data-i18n="about.f3d">Python, PowerShell, HTML/CSS, сети</dd></div>
+                    <div><dt data-i18n="about.f4t">учёба</dt><dd data-i18n="about.f4d">ЧЭнК им. С.М. Кирова, 09.02.07, диплом 2026</dd></div>
+                    <div><dt data-i18n="about.f5t">практика</dt><dd data-i18n="about.f5d">ЮУрГУ: управление Dobot Magician через COM-порт</dd></div>
+                    <div><dt data-i18n="about.f6t">репозитории</dt><dd data-i18n="about.f6d">10 публичных: код, отчёты, документация</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="section shell" id="education">
+            <div class="section-head reveal">
+                <span class="section-num">/02</span>
+                <h2 data-i18n="edu.head">Образование</h2>
+                <span class="section-line" aria-hidden="true"></span>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-copy reveal">
+                    <p class="lead" data-i18n="edu.lead">
+                        Челябинский энергетический колледж им. С.М. Кирова,
+                        специальность 09.02.07 «Информационные системы и программирование».
+                        Диплом защищён в июне 2026 года.
+                    </p>
+                    <p data-i18n="edu.p1">
+                        Курсовые работы: ИС «Гостиница» (МДК.03.01), ИС «Онлайн-магазин»
+                        (МДК.03.02) и экономика отрасли. Дипломная работа — та же
+                        гостиница: C#, WPF, Entity Framework, MS SQL Server.
+                    </p>
+                    <p class="about-last" data-i18n="edu.last">
+                        Дополнительно — сертификат «Домашний мастер: электромонтажные
+                        работы», 40 академических часов, 2023 год.
+                    </p>
+                </div>
+
+                <dl class="about-facts reveal">
+                    <div><dt data-i18n="edu.f1t">квалификация</dt><dd data-i18n="edu.f1d">специалист по информационным системам</dd></div>
+                    <div><dt data-i18n="edu.f2t">диплом</dt><dd data-i18n="edu.f2d">среднее профессиональное образование, 2022–2026</dd></div>
+                    <div><dt data-i18n="edu.f3t">тема вкр</dt><dd data-i18n="edu.f3d">«Разработка информационной системы „Гостиница“»</dd></div>
+                    <div><dt data-i18n="edu.f4t">сертификат</dt><dd data-i18n="edu.f4d">«Домашний мастер: электромонтажные работы», 40 ч</dd></div>
                 </dl>
             </div>
         </section>
 
         <section class="section shell" id="projects">
             <div class="section-head reveal">
-                <span class="section-num">/02</span>
-                <h2>Проекты</h2>
+                <span class="section-num">/03</span>
+                <h2 data-i18n="work.head">Проекты</h2>
                 <span class="section-line" aria-hidden="true"></span>
             </div>
-            <p class="section-sub reveal">Исходный код, пояснительные записки и отчёты открыты на GitHub.</p>
+            <p class="section-sub reveal" data-i18n="work.sub">Исходный код, пояснительные записки и отчёты открыты на GitHub.</p>
 
             <div class="projects">
                 <article class="project project-featured reveal">
                     <span class="project-index">01</span>
                     <div class="project-main">
                         <div class="project-top">
-                            <h3>Информационная система «Гостиница»</h3>
-                            <span class="project-badge">диплом · 2026</span>
+                            <h3 data-i18n="p1.title">Информационная система «Гостиница»</h3>
+                            <span class="project-badge" data-i18n="p1.badge">диплом · 2026</span>
                         </div>
                         <p class="project-stack">c# · wpf · entity framework · ms sql server · material design</p>
-                        <p class="project-desc">
+                        <p class="project-desc" data-i18n="p1.desc">
                             Приложение для сотрудников гостиницы: вход по логину, номерной
                             фонд, сотрудники и должности, склад с привязкой к комнатам,
                             обслуживание и справочники. Светлая и тёмная темы.
                         </p>
                         <ul class="project-points">
                             <li>WPF + .NET Framework 4.7.2, Entity Framework (Database First)</li>
-                            <li>8 сущностей, ER-диаграмма и скрипт создания БД</li>
-                            <li>Скриншоты, пояснительная записка в DOCX и PDF</li>
+                            <li data-i18n="p1.l2">8 сущностей, ER-диаграмма и скрипт создания БД</li>
+                            <li data-i18n="p1.l3">Скриншоты, пояснительная записка в DOCX и PDF</li>
                         </ul>
                         <div class="project-links">
-                            <a href="https://github.com/l-Android-l/hotel-information-system" target="_blank" rel="noopener">[ код и документация ↗ ]</a>
+                            <a href="https://github.com/l-Android-l/hotel-information-system" target="_blank" rel="noopener" data-i18n="p1.link">[ код и документация ↗ ]</a>
                         </div>
                     </div>
                     <figure class="project-visual">
-                        <img src="assets/hotel-service.png" alt="Раздел «Обслуживание» в информационной системе «Гостиница»" width="1375" height="875" loading="lazy">
-                        <figcaption>раздел «обслуживание» / светлая тема</figcaption>
+                        <img src="assets/hotel-service.png" alt="Раздел «Обслуживание» в информационной системе «Гостиница»" width="1375" height="875" loading="lazy" data-i18n-alt="p1.alt">
+                        <figcaption data-i18n="p1.caption">раздел «обслуживание» / светлая тема</figcaption>
                     </figure>
                 </article>
 
@@ -175,21 +224,21 @@ python · powershell · git
                     <span class="project-index">02</span>
                     <div class="project-main">
                         <div class="project-top">
-                            <h3>Магазин электротехники</h3>
-                            <span class="project-badge">курсовая · 2026</span>
+                            <h3 data-i18n="p2.title">Магазин электротехники</h3>
+                            <span class="project-badge" data-i18n="p2.badge">курсовая · 2026</span>
                         </div>
                         <p class="project-stack">c# · wpf · entity framework 6 · ms sql server · livecharts</p>
-                        <p class="project-desc">
+                        <p class="project-desc" data-i18n="p2.desc">
                             Настольное приложение интернет-магазина: каталог товаров, корзина,
                             оформление и история заказов, клиенты и сотрудники, отчёт
                             с графиком продаж.
                         </p>
                         <ul class="project-points">
                             <li>WPF + .NET Framework 4.8, EF 6 (Database First), MaterialDesign</li>
-                            <li>Код, пояснительная записка PDF/DOCX и схема БД в репозитории</li>
+                            <li data-i18n="p2.l2">Код, пояснительная записка PDF/DOCX и схема БД в репозитории</li>
                         </ul>
                         <div class="project-links">
-                            <a href="https://github.com/l-Android-l/electronics-store" target="_blank" rel="noopener">[ открыть репозиторий ↗ ]</a>
+                            <a href="https://github.com/l-Android-l/electronics-store" target="_blank" rel="noopener" data-i18n="p2.link">[ открыть репозиторий ↗ ]</a>
                         </div>
                     </div>
                 </article>
@@ -198,21 +247,21 @@ python · powershell · git
                     <span class="project-index">03</span>
                     <div class="project-main">
                         <div class="project-top">
-                            <h3>Dobot Magician: два манипулятора</h3>
-                            <span class="project-badge">практика · юургу</span>
+                            <h3 data-i18n="p3.title">Dobot Magician: два манипулятора</h3>
+                            <span class="project-badge" data-i18n="p3.badge">практика · юургу</span>
                         </div>
                         <p class="project-stack">python · pyserial · pydobot · coppeliasim</p>
-                        <p class="project-desc">
+                        <p class="project-desc" data-i18n="p3.desc">
                             Программа для синхронного управления двумя роботами через COM-порт:
                             аппаратный сброс порта, движение по координатам с защитой по оси X,
                             логирование силы и смещения, безопасное завершение.
                         </p>
                         <ul class="project-points">
-                            <li>Исходный код в <code>code/</code>: растяжение, сброс порта, симуляция с клешнями</li>
-                            <li>Отчёты по преддипломной и производственной практике, дневник</li>
+                            <li data-i18n="p3.l1">Исходный код в <code>code/</code>: растяжение, сброс порта, симуляция с клешнями</li>
+                            <li data-i18n="p3.l2">Отчёты по преддипломной и производственной практике, дневник</li>
                         </ul>
                         <div class="project-links">
-                            <a href="https://github.com/l-Android-l/susu-practice-dobot" target="_blank" rel="noopener">[ код и отчёты ↗ ]</a>
+                            <a href="https://github.com/l-Android-l/susu-practice-dobot" target="_blank" rel="noopener" data-i18n="p3.link">[ код и отчёты ↗ ]</a>
                         </div>
                     </div>
                 </article>
@@ -221,21 +270,21 @@ python · powershell · git
                     <span class="project-index">04</span>
                     <div class="project-main">
                         <div class="project-top">
-                            <h3>Мод интерфейса Vivaldi</h3>
-                            <span class="project-badge">личный проект</span>
+                            <h3 data-i18n="p4.title">Мод интерфейса Vivaldi</h3>
+                            <span class="project-badge" data-i18n="p4.badge">личный проект</span>
                         </div>
-                        <p class="project-stack">javascript · powershell · dom · автообновление</p>
-                        <p class="project-desc">
+                        <p class="project-stack" data-i18n="p4.stack">javascript · powershell · dom · автообновление</p>
+                        <p class="project-desc" data-i18n="p4.desc">
                             Исправление автоскрытия панели, свежие миниатюры вкладок,
                             следование за активным монитором в полноэкранном видео.
                             Установщик, автообновление и диагностика.
                         </p>
                         <ul class="project-points">
-                            <li>JS-мод с конфигом и PowerShell-установщик</li>
-                            <li>Подробные README и INSTALL на русском</li>
+                            <li data-i18n="p4.l1">JS-мод с конфигом и PowerShell-установщик</li>
+                            <li data-i18n="p4.l2">Подробные README и INSTALL на русском</li>
                         </ul>
                         <div class="project-links">
-                            <a href="https://github.com/l-Android-l/vivaldi-mod" target="_blank" rel="noopener">[ открыть репозиторий ↗ ]</a>
+                            <a href="https://github.com/l-Android-l/vivaldi-mod" target="_blank" rel="noopener" data-i18n="p4.link">[ открыть репозиторий ↗ ]</a>
                         </div>
                     </div>
                 </article>
@@ -244,20 +293,20 @@ python · powershell · git
                     <span class="project-index">05</span>
                     <div class="project-main">
                         <div class="project-top">
-                            <h3>Домашняя сеть и маршрутизация</h3>
-                            <span class="project-badge">личная автоматизация</span>
+                            <h3 data-i18n="p5.title">Домашняя сеть и маршрутизация</h3>
+                            <span class="project-badge" data-i18n="p5.badge">личная автоматизация</span>
                         </div>
                         <p class="project-stack">python · powershell · xray · proxifier</p>
-                        <p class="project-desc">
+                        <p class="project-desc" data-i18n="p5.desc">
                             Скрипты для роутера ASUS RT-AX1500 и Windows: раздельная
                             маршрутизация RU-трафика, Steam через туннель, настройка Proxifier,
                             DNS, замер скорости и аварийное восстановление интернета.
                         </p>
                         <ul class="project-points">
-                            <li>Работа с конфигами xray, правилами прокси и сетевыми профилями</li>
+                            <li data-i18n="p5.l1">Работа с конфигами xray, правилами прокси и сетевыми профилями</li>
                         </ul>
                         <div class="project-links">
-                            <a href="https://github.com/l-Android-l/router-ax1500" target="_blank" rel="noopener">[ открыть репозиторий ↗ ]</a>
+                            <a href="https://github.com/l-Android-l/router-ax1500" target="_blank" rel="noopener" data-i18n="p5.link">[ открыть репозиторий ↗ ]</a>
                         </div>
                     </div>
                 </article>
@@ -266,27 +315,27 @@ python · powershell · git
                     <span class="project-index">06</span>
                     <div class="project-main">
                         <div class="project-top">
-                            <h3>WorldBox: разбор просадки FPS</h3>
-                            <span class="project-badge">исследование</span>
+                            <h3 data-i18n="p6.title">WorldBox: разбор просадки FPS</h3>
+                            <span class="project-badge" data-i18n="p6.badge">исследование</span>
                         </div>
-                        <p class="project-stack">powershell · анализ логов · профилирование</p>
-                        <p class="project-desc">
+                        <p class="project-stack" data-i18n="p6.stack">powershell · анализ логов · профилирование</p>
+                        <p class="project-desc" data-i18n="p6.desc">
                             Серия экспериментов с профилями настроек и модами WorldBox 0.51.2.
                             Нашёл виновника в Harmony-патчах LOOPBOX, собрал воспроизводимые
                             профили и отчёт с таблицей экспериментов.
                         </p>
                         <ul class="project-points">
-                            <li>FPS 6 → 16–17, потребление RAM 14 → 9.5 ГБ</li>
-                            <li>Профили A/B/off и скрипт применения настроек</li>
+                            <li data-i18n="p6.l1">FPS 6 → 16–17, потребление RAM 14 → 9.5 ГБ</li>
+                            <li data-i18n="p6.l2">Профили A/B/off и скрипт применения настроек</li>
                         </ul>
                         <div class="project-links">
-                            <a href="https://github.com/l-Android-l/worldbox-fps-fix" target="_blank" rel="noopener">[ отчёт и скрипты ↗ ]</a>
+                            <a href="https://github.com/l-Android-l/worldbox-fps-fix" target="_blank" rel="noopener" data-i18n="p6.link">[ отчёт и скрипты ↗ ]</a>
                         </div>
                     </div>
                 </article>
             </div>
 
-            <p class="projects-more reveal">
+            <p class="projects-more reveal" data-i18n="work.more">
                 ещё на github:
                 <a href="https://github.com/l-Android-l/hotel-coursework" target="_blank" rel="noopener">курсовая «гостиница»</a>,
                 <a href="https://github.com/l-Android-l/online-store-coursework" target="_blank" rel="noopener">курсовая «онлайн-магазин»</a>,
@@ -298,14 +347,14 @@ python · powershell · git
 
         <section class="section shell" id="skills">
             <div class="section-head reveal">
-                <span class="section-num">/03</span>
-                <h2>Навыки</h2>
+                <span class="section-num">/04</span>
+                <h2 data-i18n="skills.head">Навыки</h2>
                 <span class="section-line" aria-hidden="true"></span>
             </div>
 
             <div class="skills-grid">
                 <div class="skill-group reveal">
-                    <h3>языки</h3>
+                    <h3 data-i18n="skills.languages">языки</h3>
                     <ul>
                         <li>C#</li>
                         <li>Python</li>
@@ -316,7 +365,7 @@ python · powershell · git
                     </ul>
                 </div>
                 <div class="skill-group reveal">
-                    <h3>приложения</h3>
+                    <h3 data-i18n="skills.apps">приложения</h3>
                     <ul>
                         <li>WPF / XAML</li>
                         <li>.NET Framework 4.7–4.8</li>
@@ -327,23 +376,25 @@ python · powershell · git
                     </ul>
                 </div>
                 <div class="skill-group reveal">
-                    <h3>данные</h3>
+                    <h3 data-i18n="skills.data">данные</h3>
                     <ul>
                         <li>MS SQL Server</li>
                         <li>PostgreSQL</li>
                         <li>SQLite / MySQL</li>
-                        <li>ER-диаграммы</li>
+                        <li data-i18n="skills.er">ER-диаграммы</li>
                         <li>Database First</li>
                         <li>SSMS</li>
                     </ul>
                 </div>
                 <div class="skill-group reveal">
-                    <h3>инструменты</h3>
+                    <h3 data-i18n="skills.tools">инструменты</h3>
                     <ul>
                         <li>Git / GitHub</li>
                         <li>Visual Studio 2022</li>
                         <li>VS Code</li>
                         <li>Windows / Linux / WSL</li>
+                        <li>Cisco Packet Tracer</li>
+                        <li data-i18n="skills.qa">тестирование / QA</li>
                         <li>xray / Proxifier</li>
                         <li>LiveCharts</li>
                     </ul>
@@ -353,34 +404,34 @@ python · powershell · git
 
         <section class="section shell contact" id="contact">
             <div class="section-head reveal">
-                <span class="section-num">/04</span>
-                <h2>Контакты</h2>
+                <span class="section-num">/05</span>
+                <h2 data-i18n="contact.head">Контакты</h2>
                 <span class="section-line" aria-hidden="true"></span>
             </div>
 
             <div class="contact-grid">
                 <div class="contact-copy reveal">
-                    <p class="contact-lead">Открыт к вакансиям junior C#/.NET и Python-разработчика, стажировкам и тестовым заданиям.</p>
+                    <p class="contact-lead" data-i18n="contact.lead">Открыт к вакансиям junior C#/.NET и Python-разработчика, стажировкам и тестовым заданиям.</p>
                     <a class="email" href="mailto:android.yakovlev@yandex.ru">android.yakovlev@yandex.ru</a>
                     <div class="contact-actions">
-                        <a class="btn btn-solid" href="mailto:android.yakovlev@yandex.ru?subject=Вакансия%20для%20Андрея%20Яковлева">[ написать письмо ]</a>
-                        <button class="btn copy-btn" type="button" data-copy="android.yakovlev@yandex.ru">[ скопировать ]</button>
+                        <a class="btn btn-solid" href="mailto:android.yakovlev@yandex.ru?subject=Вакансия%20для%20Андрея%20Яковлева" data-i18n="contact.write">[ написать письмо ]</a>
+                        <button class="btn copy-btn" type="button" data-copy="android.yakovlev@yandex.ru" data-i18n="contact.copy">[ скопировать ]</button>
                     </div>
                 </div>
 
                 <div class="contact-info reveal">
                     <p><span>github</span><a href="https://github.com/l-Android-l" target="_blank" rel="noopener">github.com/l-Android-l ↗</a></p>
-                    <p><span>город</span>Челябинск, Россия</p>
-                    <p><span>формат</span>удалённо / гибрид / офис</p>
-                    <p><span>учёба</span>ЧЭнК им. С.М. Кирова, 2026</p>
+                    <p><span data-i18n="contact.cityLabel">город</span><span data-i18n="contact.city">Челябинск, Россия</span></p>
+                    <p><span data-i18n="contact.formatLabel">формат</span><span data-i18n="contact.format">удалённо / гибрид / офис</span></p>
+                    <p><span data-i18n="contact.eduLabel">образование</span><span data-i18n="contact.edu">ЧЭнК им. С.М. Кирова · диплом 2026</span></p>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="site-footer shell">
-        <p>© <span id="year">2026</span> Андрей Яковлев · сделано вручную на HTML, CSS и JS</p>
-        <button type="button" class="to-top" id="toTop">[ наверх ↑ ]</button>
+        <p>© <span id="year">2026</span> <span data-i18n="footer.name">Андрей Яковлев</span></p>
+        <button type="button" class="to-top" id="toTop" data-i18n="footer.top">[ наверх ↑ ]</button>
     </footer>
 
     <script src="script.js"></script>
