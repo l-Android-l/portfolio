@@ -43,4 +43,18 @@
 - практика с Dobot Magician и исходный код скриптов;
 - мод Vivaldi, сетевые скрипты и разбор производительности WorldBox;
 - Cisco Packet Tracer и тестирование в списке инструментов;
-- ссылки на репозитории и почта для связи.
+- ссылки на репозитории и почта для связи;
+- у диплома и магазина — ссылка «скачать демо» на готовую сборку для Windows.
+
+## Релизы
+
+- [v2.0.0](https://github.com/l-Android-l/portfolio/releases/tag/v2.0.0) — текущая версия сайта:
+  ASCII-редизайн, фон-«нейросеть», темы, английский язык, раздел об образовании.
+- [v1.0.0](https://github.com/l-Android-l/portfolio/releases/tag/v1.0.0) — первая версия сайта.
+
+Демо-сборки проектов:
+
+- [hotel-information-system v1.0.0](https://github.com/l-Android-l/hotel-information-system/releases/tag/v1.0.0) —
+  дипломная ИС «Гостиница»: exe, скрипт БД и демо-данные;
+- [electronics-store v1.0.0](https://github.com/l-Android-l/electronics-store/releases/tag/v1.0.0) —
+  магазин электротехники: exe, скрипт БД и демо-товары.

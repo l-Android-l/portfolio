@@ -115,6 +115,7 @@
             'p1.l2': '8 entities, ER diagram and database creation script',
             'p1.l3': 'Screenshots, explanatory note in DOCX and PDF',
             'p1.link': '[ code and docs ↗ ]',
+            'p1.demo': '[ download demo ↓ ]',
             'p1.alt': 'Maintenance section of the Hotel information system',
             'p1.caption': 'maintenance section / light theme',
 
@@ -123,6 +124,7 @@
             'p2.desc': 'Desktop online store application: product catalog, cart, checkout and order history, customers and staff, a report with a sales chart.',
             'p2.l2': 'Code, explanatory note PDF/DOCX and database schema in the repository',
             'p2.link': '[ open repository ↗ ]',
+            'p2.demo': '[ download demo ↓ ]',
 
             'p3.title': 'Dobot Magician: two robotic arms',
             'p3.badge': 'internship · SUSU',
