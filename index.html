@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Андрей Яковлев — C#/.NET и Python</title>
-    <meta name="description" content="Портфолио Андрея Яковлева: C#, WPF, Entity Framework, MS SQL Server, Python. Дипломная ИС «Гостиница», магазин электротехники, практика с Dobot Magician.">
+    <meta name="description" content="Портфолио Андрея Яковлева: C#, WPF, Entity Framework, MS SQL Server, Python. Дипломная ИС «Гостиница» v2.0.0 — брони, отчёты PDF/Excel, роли и журнал действий; магазин электротехники, практика с Dobot Magician.">
     <meta property="og:title" content="Андрей Яковлев — C#/.NET и Python">
     <meta property="og:description" content="Junior-разработчик из Челябинска. Настольные приложения, SQL, Python-автоматизация.">
     <meta property="og:type" content="website">
@@ -120,10 +120,10 @@ python · powershell · git
                         «Информационные системы и программирование».
                     </p>
                     <p data-i18n="about.p1">
-                        Дипломный проект — внутренняя система гостиницы: сотрудники,
-                        номерной фонд, склад и обслуживание. C#, WPF, Entity Framework,
-                        MS SQL Server. Интерфейс с двумя темами, Material Design,
-                        документация и скриншоты в репозитории.
+                        Дипломный проект — внутренняя система гостиницы: брони и
+                        заезды/выезды, гости, номерной фонд с ценами, обслуживание,
+                        склад, сотрудники с ролями, журнал действий, отчёты PDF/Excel,
+                        резервное копирование. C#, WPF, Entity Framework, MS SQL Server.
                     </p>
                     <p data-i18n="about.p2">
                         На практике в ЮУрГУ писал на Python программу для двух манипуляторов
@@ -197,28 +197,37 @@ python · powershell · git
                     <div class="project-main">
                         <div class="project-top">
                             <h3 data-i18n="p1.title">Информационная система «Гостиница»</h3>
-                            <span class="project-badge" data-i18n="p1.badge">диплом · 2026</span>
+                            <span class="project-badge" data-i18n="p1.badge">диплом · v2.0.0</span>
                         </div>
-                        <p class="project-stack">c# · wpf · entity framework · ms sql server · material design</p>
+                        <p class="project-stack">c# · wpf · entity framework · ms sql server · pdfsharp · material design</p>
                         <p class="project-desc" data-i18n="p1.desc">
-                            Приложение для сотрудников гостиницы: вход по логину, номерной
-                            фонд, сотрудники и должности, склад с привязкой к комнатам,
-                            обслуживание и справочники. Светлая и тёмная темы.
+                            Приложение для сотрудников гостиницы: сводка с KPI, брони с
+                            расчётом стоимости и проверкой пересечений дат, заезд, выезд и
+                            отмена, гости, номера с ценами и автостатусами, обслуживание,
+                            склад, сотрудники, справочники, журнал действий, отчёты PDF и
+                            Excel, резервное копирование, роли и две темы.
                         </p>
                         <ul class="project-points">
-                            <li>WPF + .NET Framework 4.7.2, Entity Framework (Database First)</li>
-                            <li data-i18n="p1.l2">8 сущностей, ER-диаграмма и скрипт создания БД</li>
-                            <li data-i18n="p1.l3">Скриншоты, пояснительная записка в DOCX и PDF</li>
+                            <li data-i18n="p1.l1">WPF + .NET Framework 4.7.2, Entity Framework (Database First), PdfSharp</li>
+                            <li data-i18n="p1.l2">Брони и заезды, гости, 5 ролей, журнал действий, бэкап БД</li>
+                            <li data-i18n="p1.l3">Отчёты PDF и Excel, светлая/тёмная темы, скрипт БД и записка</li>
                         </ul>
                         <div class="project-links">
                             <a href="https://github.com/l-Android-l/hotel-information-system" target="_blank" rel="noopener" data-i18n="p1.link">[ код и документация ↗ ]</a>
-                            <a href="https://github.com/l-Android-l/hotel-information-system/releases/tag/v1.0.0" target="_blank" rel="noopener" data-i18n="p1.demo">[ скачать демо ↓ ]</a>
+                            <a href="https://github.com/l-Android-l/hotel-information-system/releases/tag/v2.0.0" target="_blank" rel="noopener" data-i18n="p1.demo">[ скачать демо v2.0.0 ↓ ]</a>
                         </div>
                     </div>
-                    <figure class="project-visual">
-                        <img src="assets/hotel-service.png" alt="Раздел «Обслуживание» в информационной системе «Гостиница»" width="1375" height="875" loading="lazy" data-i18n-alt="p1.alt">
-                        <figcaption data-i18n="p1.caption">раздел «обслуживание» / светлая тема</figcaption>
-                    </figure>
+                    <div class="project-side">
+                        <figure class="project-visual">
+                            <img src="assets/hotel-dashboard.png" alt="Сводка информационной системы «Гостиница» v2.0.0" width="1375" height="875" loading="lazy" data-i18n-alt="p1.alt">
+                            <figcaption data-i18n="p1.caption">сводка v2.0.0 / светлая тема</figcaption>
+                        </figure>
+                        <div class="project-gallery" aria-hidden="true">
+                            <img src="assets/hotel-bookings.png" alt="" width="1375" height="875" loading="lazy">
+                            <img src="assets/hotel-reports.png" alt="" width="1375" height="875" loading="lazy">
+                            <img src="assets/hotel-dark.png" alt="" width="1375" height="875" loading="lazy">
+                        </div>
+                    </div>
                 </article>
 
                 <article class="project reveal">
@@ -375,6 +384,7 @@ python · powershell · git
                         <li>FastAPI, REST</li>
                         <li>pyserial / pydobot</li>
                         <li>MaterialDesignInXaml</li>
+                        <li>PdfSharp / XLSX</li>
                     </ul>
                 </div>
                 <div class="skill-group reveal">

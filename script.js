@@ -48,7 +48,7 @@
     var I18N = {
         en: {
             'page.title': 'Andrey Yakovlev — C#/.NET and Python',
-            'page.desc': 'Andrey Yakovlev portfolio: C#, WPF, Entity Framework, MS SQL Server, Python. Hotel information system, electronics store, Dobot Magician internship.',
+            'page.desc': 'Andrey Yakovlev portfolio: C#, WPF, Entity Framework, MS SQL Server, Python. Hotel information system v2.0.0 with bookings, PDF/Excel reports, roles and an action log; electronics store, Dobot Magician internship.',
             'page.ogTitle': 'Andrey Yakovlev — C#/.NET and Python',
             'page.ogDesc': 'Junior developer from Chelyabinsk. Desktop applications, SQL, Python automation.',
 
@@ -77,7 +77,7 @@
 
             'about.head': 'About',
             'about.lead': 'My name is Andrey. In June 2026 I defended my diploma at the Chelyabinsk Energy College named after S.M. Kirov, majoring in Information Systems and Programming.',
-            'about.p1': 'The diploma project is an internal hotel system: staff, room stock, storage and maintenance. C#, WPF, Entity Framework, MS SQL Server. An interface with two themes, Material Design, documentation and screenshots in the repository.',
+            'about.p1': 'The diploma project is an internal hotel system: bookings and check-in/check-out, guests, room stock with prices, maintenance, storage, staff with roles, an action log, PDF/Excel reports and backup. C#, WPF, Entity Framework, MS SQL Server.',
             'about.p2': 'During my internship at SUSU I wrote a Python program for two Dobot Magician arms: COM port reset, synchronous movement, force and displacement measurement, timestamped logging. At home I automate my network and browser with Python and PowerShell scripts.',
             'about.last': 'I like getting things to a working state: the database deploys, the application starts, and the README contains a short guide that actually works.',
             'about.f1t': 'now',
@@ -110,14 +110,15 @@
             'work.sub': 'Source code, explanatory notes and reports are public on GitHub.',
 
             'p1.title': 'Hotel Information System',
-            'p1.badge': 'diploma · 2026',
-            'p1.desc': 'Staff application for a hotel: login, room stock, employees and positions, storage tied to rooms, maintenance and reference lists. Light and dark themes.',
-            'p1.l2': '8 entities, ER diagram and database creation script',
-            'p1.l3': 'Screenshots, explanatory note in DOCX and PDF',
+            'p1.badge': 'diploma · v2.0.0',
+            'p1.desc': 'Staff application for a hotel: KPI dashboard, bookings with price calculation and date-overlap checks, check-in, check-out and cancellation, guests, rooms with prices and automatic statuses, maintenance, storage, staff, reference lists, an action log, PDF and Excel reports, backup, roles and two themes.',
+            'p1.l1': 'WPF + .NET Framework 4.7.2, Entity Framework (Database First), PdfSharp',
+            'p1.l2': 'Bookings and check-in, guests, 5 roles, action log, DB backup',
+            'p1.l3': 'PDF and Excel reports, light/dark themes, DB script and thesis',
             'p1.link': '[ code and docs ↗ ]',
-            'p1.demo': '[ download demo ↓ ]',
-            'p1.alt': 'Maintenance section of the Hotel information system',
-            'p1.caption': 'maintenance section / light theme',
+            'p1.demo': '[ download demo v2.0.0 ↓ ]',
+            'p1.alt': 'Dashboard of the Hotel information system v2.0.0',
+            'p1.caption': 'dashboard v2.0.0 / light theme',
 
             'p2.title': 'Electronics Store',
             'p2.badge': 'coursework · 2026',
