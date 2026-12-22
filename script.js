@@ -48,7 +48,7 @@
     var I18N = {
         en: {
             'page.title': 'Andrey Yakovlev — C#/.NET and Python',
-            'page.desc': 'Andrey Yakovlev portfolio: C#, WPF, Entity Framework, MS SQL Server, Python. Hotel information system v2.0.2 with bookings, PDF/Excel reports, action log, collapsible icon sidebar, custom calendar, staff avatars and comments; electronics store, Dobot Magician internship.',
+            'page.desc': 'Andrey Yakovlev portfolio: C#, WPF, Entity Framework, MS SQL Server, Python. Hotel information system v2.0.3 with bookings, PDF/Excel reports, action log, collapsible icon sidebar, custom calendar, staff avatars and comments; electronics store, Dobot Magician internship.',
             'page.ogTitle': 'Andrey Yakovlev — C#/.NET and Python',
             'page.ogDesc': 'Junior developer from Chelyabinsk. Desktop applications, SQL, Python automation.',
 
@@ -110,15 +110,15 @@
             'work.sub': 'Source code, explanatory notes and reports are public on GitHub.',
 
             'p1.title': 'Hotel Information System',
-            'p1.badge': 'diploma · v2.0.2',
+            'p1.badge': 'diploma · v2.0.3',
             'p1.desc': 'Staff application for a hotel: KPI dashboard, bookings with price calculation, date-overlap checks and comments, check-in, check-out and cancellation, guests with comments, rooms with prices and automatic statuses, maintenance, storage, staff with avatars, reference lists, an action log, PDF and Excel reports, backup, roles, a collapsible icon sidebar, a custom calendar and two themes.',
             'p1.l1': 'WPF + .NET Framework 4.7.2, Entity Framework (Database First), PdfSharp',
             'p1.l2': 'Bookings and check-in, guests, 5 roles, action log, DB backup',
             'p1.l3': 'PDF and Excel reports, collapsible sidebar, staff avatars and comments, light/dark themes, DB script and thesis',
             'p1.link': '[ code and docs ↗ ]',
-            'p1.demo': '[ download demo v2.0.2 ↓ ]',
-            'p1.alt': 'Dashboard of the Hotel information system v2.0.2',
-            'p1.caption': 'dashboard v2.0.2 / light theme',
+            'p1.demo': '[ download demo v2.0.3 ↓ ]',
+            'p1.alt': 'Dashboard of the Hotel information system v2.0.3',
+            'p1.caption': 'dashboard v2.0.3 / light theme',
 
             'p2.title': 'Electronics Store',
             'p2.badge': 'coursework · 2026',
