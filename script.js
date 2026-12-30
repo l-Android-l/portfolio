@@ -48,7 +48,7 @@
     var I18N = {
         en: {
             'page.title': 'Andrey Yakovlev — C#/.NET and Python',
-            'page.desc': 'Andrey Yakovlev portfolio: C#, WPF, Entity Framework, MS SQL Server, Python. Hotel information system v2.0.3 with bookings, PDF/Excel reports, action log, collapsible icon sidebar, custom calendar, staff avatars and comments; electronics store, Dobot Magician internship.',
+            'page.desc': 'Andrey Yakovlev portfolio: C#, WPF, Entity Framework, MS SQL Server, Python. Hotel information system v2.0.3 with bookings, PDF/Excel reports, action log, collapsible icon sidebar, custom calendar, staff avatars and comments; electronics store v2.0.0 on WPF + ADO.NET with catalog, orders and PDF/Excel export; Dobot Magician internship.',
             'page.ogTitle': 'Andrey Yakovlev — C#/.NET and Python',
             'page.ogDesc': 'Junior developer from Chelyabinsk. Desktop applications, SQL, Python automation.',
 
@@ -121,11 +121,14 @@
             'p1.caption': 'dashboard v2.0.3 / light theme',
 
             'p2.title': 'Electronics Store',
-            'p2.badge': 'coursework · 2026',
-            'p2.desc': 'Desktop online store application: product catalog, cart, checkout and order history, customers and staff, a report with a sales chart.',
-            'p2.l2': 'Code, explanatory note PDF/DOCX and database schema in the repository',
+            'p2.badge': 'coursework · v2.0.0',
+            'p2.desc': 'Desktop information system for an electronics store: catalog with real product photos, product card with reviews, cart and orders with statuses and stock return, customers, staff with roles, reference lists, a report with a chart and CSV / Excel / PDF export, an action log, backup, and dark / light themes.',
+            'p2.l2': 'Catalog with product photos, cart and orders with statuses, reviews, roles',
+            'p2.l3': 'Report with a chart and CSV / Excel / PDF export, action log, backup, two themes, DB script',
             'p2.link': '[ open repository ↗ ]',
-            'p2.demo': '[ download demo ↓ ]',
+            'p2.demo': '[ download demo v2.0.0 ↓ ]',
+            'p2.alt': 'Dashboard of the Electronics Store information system v2.0.0',
+            'p2.caption': 'dashboard v2.0.0 / dark theme',
 
             'p3.title': 'Dobot Magician: two robotic arms',
             'p3.badge': 'internship · SUSU',
